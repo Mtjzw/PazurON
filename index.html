@@ -1192,6 +1192,8 @@
 		})();
 		</script>
 
+
+		
 <link rel="stylesheet" href="https://vdk-viber-runtime-prod.bot.botpress.host/edge/webchat.css" />
 <script src="https://vdk-viber-runtime-prod.bot.botpress.host/edge/webchat.js"></script>
 <script>
@@ -1200,6 +1202,28 @@
     .then(({ webchat }) =>
       VdkEdgeWebchat.mount({ ...webchat, mode: "bubble", baseUrl: "https://vdk-viber-runtime-prod.bot.botpress.host", botId: "d8de88ad-4a18-496b-bab8-f8a443e7105f" })
     )
+</script>
+<script>
+  // Ukryj cytaty źródeł Botpressa (chip źródła + „USED 1 SOURCE”)
+  (function () {
+    var css = '.bpWebchat .bpMessageContainer button[aria-haspopup="dialog"] { display: none !important; }';
+    var tries = 0;
+    var timer = setInterval(function () {
+      tries++;
+      var host = document.getElementById('webchat-root');
+      if (host && host.shadowRoot) {
+        if (!host.shadowRoot.querySelector('#hide-botpress-sources')) {
+          var style = document.createElement('style');
+          style.id = 'hide-botpress-sources';
+          style.textContent = css;
+          host.shadowRoot.appendChild(style);
+        }
+        clearInterval(timer);
+      } else if (tries > 100) {
+        clearInterval(timer);
+      }
+    }, 200);
+  })();
 </script>
 
 		
