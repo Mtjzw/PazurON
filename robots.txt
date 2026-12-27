@@ -1,0 +1,4 @@
+User-agent: *
+Allow: /
+
+Sitemap: https://pazuron.pages.dev/sitemap.xml
